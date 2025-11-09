@@ -1,0 +1,358 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Enhanced pink color palette with more pastel pink shades */
+  --background: #fef6f8;
+  --foreground: #3d3530;
+
+  --cream: #fef9f7;
+  --beige: #ede6de;
+  --blush: #fce4ec;
+  --rose-gold: #e8b4a8;
+  --soft-pink: #f8d7d3;
+  --pale-peach: #fde8e0;
+  --warm-brown: #9b8b7e;
+  --accent-warm: #f4b5a0;
+  --lavender-pale: #f5e9f2;
+  --sage-soft: #e8efeb;
+  --pink-light: #fcc2d7;
+  --pink-lighter: #fdd7e4;
+  --pink-pale: #fee6f0;
+
+  --primary: #e8b4a8;
+  --primary-foreground: #ffffff;
+  --secondary: #fce4ec;
+  --secondary-foreground: #3d3530;
+  --muted: #ede6de;
+  --muted-foreground: #9b8b7e;
+  --accent: #f4b5a0;
+  --accent-foreground: #ffffff;
+  --border: #f0e4dc;
+  --input: #ffffff;
+  --ring: #e8b4a8;
+  --radius: 0.75rem;
+  --chart-1: oklch(0.67 0.15 5);
+  --chart-2: oklch(0.68 0.14 25);
+  --chart-3: oklch(0.72 0.12 350);
+  --chart-4: oklch(0.75 0.11 45);
+  --chart-5: oklch(0.7 0.13 15);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #2a2420;
+  --foreground: #fef9f7;
+  --primary: #f4b5a0;
+  --secondary: #3d3530;
+  --muted: #4d443a;
+  --chart-1: oklch(0.52 0.18 5);
+  --chart-2: oklch(0.58 0.16 25);
+  --chart-3: oklch(0.62 0.14 350);
+  --chart-4: oklch(0.65 0.13 45);
+  --chart-5: oklch(0.6 0.15 15);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.52 0.18 5);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "Poppins", "Poppins Fallback";
+  --font-script: "Dancing Script", "Dancing Script Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-script;
+  }
+
+  /* Add attractive scrollbar styling */
+  /* Webkit browsers (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #fef6f8, #fee6f0);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e8b4a8, #f4b5a0);
+    border-radius: 10px;
+    border: 2px solid #fef6f8;
+    transition: all 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d4a5a0, #e8b4a8);
+    box-shadow: 0 0 8px rgba(232, 180, 168, 0.4);
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-color: #e8b4a8 #fef6f8;
+    scrollbar-width: thin;
+  }
+
+  /* Dark mode scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #4d443a, #3d3530);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f4b5a0, #e8b4a8);
+    border-color: #2a2420;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #fce4ec, #f4b5a0);
+    box-shadow: 0 0 8px rgba(252, 228, 236, 0.4);
+  }
+
+  /* Enhanced animations with smooth easing and delightful effects */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes softGlow {
+    0%,
+    100% {
+      box-shadow: 0 0 30px rgba(232, 180, 168, 0.25), 0 4px 12px rgba(232, 180, 168, 0.1);
+    }
+    50% {
+      box-shadow: 0 0 45px rgba(232, 180, 168, 0.4), 0 4px 20px rgba(232, 180, 168, 0.2);
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rotateIn {
+    from {
+      opacity: 0;
+      transform: rotate(-5deg) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+  }
+
+  @keyframes confetti {
+    to {
+      opacity: 0;
+      transform: translateY(-120px) rotate(360deg);
+    }
+  }
+
+  @keyframes bounce-soft {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-left {
+    animation: slideInLeft 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-right {
+    animation: slideInRight 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-float {
+    animation: float 3s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  }
+
+  .animate-soft-glow {
+    animation: softGlow 2.5s ease-in-out infinite;
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-rotate-in {
+    animation: rotateIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-bounce-soft {
+    animation: bounce-soft 2s ease-in-out infinite;
+  }
+}
